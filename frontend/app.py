@@ -24,9 +24,12 @@ def init_rag_pipeline():
     
     # Try to get API key from Streamlit secrets (for cloud deployment) 
     # or environment variables (for local dev)
+    groq_api_key = None
     try:
-        groq_api_key = st.secrets["GROQ_API_KEY"]
-    except FileNotFoundError:
+        groq_api_key = st.secrets.get("GROQ_API_KEY")
+    except Exception:
+        pass
+    if not groq_api_key:
         groq_api_key = os.getenv("GROQ_API_KEY")
         
     if not groq_api_key:
@@ -64,7 +67,7 @@ def init_rag_pipeline():
 
     # LLM
     llm = ChatGroq(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         temperature=0.3,
         groq_api_key=groq_api_key
     )
